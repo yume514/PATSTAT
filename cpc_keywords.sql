@@ -32,17 +32,15 @@ filtered_appln AS (
     -- 1. フルスペル名称 ＆ 総称（大文字・小文字無視: (?i)）
     ----------------------------------------------------------------------
     REGEXP_CONTAINS(full_text, r'(?i)\b(rare-?earths?|lanthanoids?|lanthanides?|scandium|yttrium|lanthanum|cerium|praseodymium|neodymium|promethium|samarium|europium|gadolinium|terbium|dysprosium|holmium|erbium|thulium|ytterbium|lutetium)\b')
+)
 
-    ----------------------------------------------------------------------
-    -- 2. 元素記号（大文字小文字を区別）
-    ----------------------------------------------------------------------
-    OR REGEXP_CONTAINS(full_text, r'\b(Sc|Y|La|Ce|Pr|Nd|Pm|Sm|Eu|Gd|Tb|Dy|Ho|Er|Tm|Yb|Lu)\b')
-
-    ----------------------------------------------------------------------
-    -- 3. 原子番号表現（大文字・小文字無視: (?i)）
-    ----------------------------------------------------------------------
-    OR REGEXP_CONTAINS(full_text, r'(?i)\b(atomic number|element)\s*(?:is|=|:)?\s*(21|39|57|58|59|60|61|62|63|64|65|66|67|68|69|70|71)\b')
-);
+SELECT DISTINCT
+  fa.appln_id,
+  cpc.*
+FROM filtered_appln fa
+INNER JOIN `grips-paper-analysis.patstat2025autumn.tls224_appln_cpc` cpc
+  ON fa.appln_id = cpc.appln_id
+;
 
 SELECT DISTINCT
   fa.appln_id,
