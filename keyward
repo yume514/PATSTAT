@@ -1,8 +1,8 @@
 WITH text_prep AS (
   SELECT 
     a.*,
-    t.appln_title,
-    b.appln_abstract
+    t.*,
+    b.*
   FROM `grips-paper-analysis.patstat2025autumn.tls201_appln` a
   LEFT JOIN `grips-paper-analysis.patstat2025autumn.tls202_appln_title` t 
     ON a.appln_id = t.appln_id
@@ -21,7 +21,7 @@ WHERE
   -- 1. フルスペル名称 ＆ 総称（大文字・小文字無視: (?i)）
   ----------------------------------------------------------------------
   REGEXP_CONTAINS(appln_abstract, r'(?i)\b(rare-?earths?|lanthanoids?|lanthanides?|scandium|yttrium|lanthanum|cerium|praseodymium|neodymium|promethium|samarium|europium|gadolinium|terbium|dysprosium|holmium|erbium|thulium|ytterbium|lutetium)\b');
-
+;
 SELECT DISTINCT 
 		*
 FROM tls201_appln a
